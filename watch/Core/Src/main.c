@@ -49,8 +49,7 @@
 int8_t  dir=1;
 int16_t cnt=0;
 extern  uint8_t  Rxbuf[50];
-uint8_t rx_byte;
-uint8_t  rx_flag=0;
+
 
 /* USER CODE END PV */
 
@@ -100,15 +99,16 @@ int main(void)
   MX_TIM11_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-HAL_UART_Receive_IT(&huart1,Rxbuf,50);
-HAL_UART_Transmit_IT(&huart1,(uint8_t*)"hello\r\n",7);
-  /* USER CODE END 2 */
+HAL_UART_Receive_DMA(&huart1,Rxbuf,50);
+__HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
+    /* USER CODE END 2 */
 
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
+    /* Infinite loop */
+    /* USER CODE BEGIN WHILE */
   while (1)
   { 
     
+//    printf("uart test\r\n");
     cnt+=dir*5;
     if(cnt>=1000)
     {
@@ -190,25 +190,7 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
-{
-  if(huart->Instance==USART1)
-  {
-    rx_flag=1;
-    HAL_UART_Transmit(&huart1,&rx_byte,1,0xffff);
-    HAL_UART_Receive_IT(&huart1,Rxbuf,50);
-  }
-}
 
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
-{
-  if(huart->Instance==USART1)
-  {
-    printf("transmit complete\r\n");
-    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-    //发送完成后执行的代码
-  }
-}
 /* USER CODE END 4 */
 
 /**

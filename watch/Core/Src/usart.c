@@ -21,7 +21,7 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
-uint8_t  Rxbuf[50];
+
 
 /* USER CODE END 0 */
 

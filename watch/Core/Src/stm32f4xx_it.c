@@ -41,7 +41,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
-
+uint8_t  Rxbuf[50];
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -219,7 +219,13 @@ HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
 void USART1_IRQHandler(void)
 {
   /* USER CODE BEGIN USART1_IRQn 0 */
-
+if(__HAL_UART_GET_FLAG(&huart1, UART_FLAG_IDLE) != RESET)
+{
+  __HAL_UART_CLEAR_IDLEFLAG(&huart1);
+  HAL_UART_DMAStop(&huart1);
+ printf("receive ok:%s\r\n",Rxbuf);
+  HAL_UART_Receive_DMA(&huart1,Rxbuf,50);
+}
   /* USER CODE END USART1_IRQn 0 */
   HAL_UART_IRQHandler(&huart1);
   /* USER CODE BEGIN USART1_IRQn 1 */
