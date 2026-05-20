@@ -46,6 +46,11 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+int8_t  dir=1;
+int16_t cnt=0;
+extern  uint8_t  Rxbuf[50];
+uint8_t rx_byte;
+uint8_t  rx_flag=0;
 
 /* USER CODE END PV */
 
@@ -68,6 +73,7 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
+
 
   /* USER CODE END 1 */
 
@@ -94,13 +100,42 @@ int main(void)
   MX_TIM11_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-
+HAL_UART_Receive_IT(&huart1,Rxbuf,50);
+HAL_UART_Transmit_IT(&huart1,(uint8_t*)"hello\r\n",7);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
-  {
+  { 
+    
+    cnt+=dir*5;
+    if(cnt>=1000)
+    {
+      cnt=1000;
+      dir=-1;
+
+    
+   
+  
+    }
+    else if(cnt<=0)
+{
+  cnt=0;
+  dir=1;
+
+   
+
+}
+
+   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
+    HAL_Delay(cnt);
+    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);  
+    HAL_Delay(1000-cnt);
+   
+
+   
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -155,7 +190,25 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if(huart->Instance==USART1)
+  {
+    rx_flag=1;
+    HAL_UART_Transmit(&huart1,&rx_byte,1,0xffff);
+    HAL_UART_Receive_IT(&huart1,Rxbuf,50);
+  }
+}
 
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if(huart->Instance==USART1)
+  {
+    printf("transmit complete\r\n");
+    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+    //发送完成后执行的代码
+  }
+}
 /* USER CODE END 4 */
 
 /**

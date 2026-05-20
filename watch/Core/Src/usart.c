@@ -21,6 +21,7 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
+uint8_t  Rxbuf[50];
 
 /* USER CODE END 0 */
 
@@ -138,6 +139,11 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 }
 
 /* USER CODE BEGIN 1 */
-
+#include <stdio.h>
+int fputc(int ch,FILE*f)
+{
+  HAL_UART_Transmit(&huart1,(uint8_t*)&ch,1,0xffff);
+  return ch;
+}
 /* USER CODE END 1 */
 
