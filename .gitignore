@@ -1,0 +1,73 @@
+# ===== Keil MDK (ARM Compiler) =====
+*.o
+*.d
+*.axf
+*.htm
+*.dep
+*.lnp
+*.lst
+*.map
+*.crf
+*.sct
+*.tra
+*.iex
+*.fed
+*.s
+*.lst
+*.build_log.htm
+*.lst
+Listings/
+Objects/
+RTE/
+*.uvguix.*
+*.bak
+*.sav
+
+# ===== IAR =====
+*.xcl
+*.out
+*.hex
+*.bin
+Debug/
+Release/
+
+# ===== VS Code =====
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ===== Windows =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
+
+# ===== macOS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ===== Build output =====
+*.elf
+*.hex
+*.bin
+*.srec
+*.map
+
+# ===== STM32 vendor libraries (CubeMX 可重新生成) =====
+**/Drivers/CMSIS/
+**/Drivers/STM32*/
+
+# ===== Third-party libraries =====
+**/Middlewares/Third_Party/
+**/Middlewares/LVGL/
+
+# ===== LVGL =====
+lv_conf_backup.h
+
+# ===== Project specific =====
+*.uvoptx
+*.uvguix.*
