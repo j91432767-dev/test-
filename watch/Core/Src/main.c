@@ -46,10 +46,11 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-int8_t  dir=1;
-int16_t cnt=0;
+ 
 extern  uint8_t  Rxbuf[50];
-
+extern uint16_t timecount;
+uint16_t pwm=0;
+uint16_t dir=5;
 
 /* USER CODE END PV */
 
@@ -101,38 +102,28 @@ int main(void)
   /* USER CODE BEGIN 2 */
 HAL_UART_Receive_DMA(&huart1,Rxbuf,50);
 __HAL_UART_ENABLE_IT(&huart1, UART_IT_IDLE);
-    /* USER CODE END 2 */
+HAL_TIM_Base_Start_IT(&htim11);
+HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_3);
+  /* USER CODE END 2 */
 
-    /* Infinite loop */
-    /* USER CODE BEGIN WHILE */
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
   while (1)
   { 
-    
-//    printf("uart test\r\n");
-    cnt+=dir*5;
-    if(cnt>=1000)
+    __HAL_TIM_SetCompare(&htim2,TIM_CHANNEL_3,pwm);
+    pwm+=dir;
+    if(pwm>=999)
     {
-      cnt=1000;
-      dir=-1;
+      dir=-5;
 
-    
-   
-  
     }
-    else if(cnt<=0)
-{
-  cnt=0;
-  dir=1;
+    else if(pwm<=0)
+    {
+      dir=5;
+    }
+HAL_Delay(5);
+ 
 
-   
-
-}
-
-   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
-    HAL_Delay(cnt);
-    HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);  
-    HAL_Delay(1000-cnt);
-   
 
    
 
