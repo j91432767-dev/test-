@@ -94,7 +94,6 @@ void MX_FREERTOS_Init(void) {
   /* Create the thread(s) */
   /* creation of defaultTask */
   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
-
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
   /* USER CODE END RTOS_THREADS */
@@ -121,8 +120,11 @@ void StartDefaultTask(void *argument)
     HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
     osDelay(500);
   }
+
   /* USER CODE END StartDefaultTask */
 }
+
+
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
@@ -135,5 +137,7 @@ void vApplicationTickHook( void )
    functions can be used (those that end in FromISR()). */
 	TaskTickHook();
 }
+
+
 /* USER CODE END Application */
 
