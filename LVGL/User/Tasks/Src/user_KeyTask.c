@@ -1,0 +1,28 @@
+#include "user_TasksInit.h"
+#include "main.h"
+#include "key.h"
+
+void KeyTask(void *argument)
+{
+	uint8_t keystr=0;
+	uint8_t Stopstr=0;
+	uint8_t IdleBreakstr=0;
+	while(1)
+	{
+		switch(KeyScan(0))
+		{
+			case 1:
+				keystr = 1;
+				osMessageQueuePut(Key_MessageQueue, &keystr, 0, 1);
+				osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 1);
+				break;
+
+			case 2:
+				keystr = 2;
+				osMessageQueuePut(Key_MessageQueue, &keystr, 0, 1);
+				osMessageQueuePut(IdleBreak_MessageQueue, &IdleBreakstr, 0, 1);
+				break;
+		}
+		osDelay(1);
+	}
+}
